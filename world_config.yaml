@@ -1,0 +1,414 @@
+# =============================================================================
+# WORLD GENERATION CONFIG
+# =============================================================================
+# This file defines the game setting, lore, tone, and generation prompts.
+# Swap this file to generate content for a different game.
+#
+# SECTIONS:
+#   1. Game Identity (metadata, seed) - What is this game?
+#   2. Tone & Style (tone, naming) - How should content feel?
+#   3. World Lore (lore, creatures) - What exists in this world?
+#   4. Dialog Guidelines (dialog_examples, dialog_mechanics) - How NPCs talk
+#   5. Technical (context_builders, prompts) - Generation templates
+# =============================================================================
+
+
+# =============================================================================
+# 1. GAME IDENTITY
+# =============================================================================
+
+metadata:
+  game_name: "The Patchwork Realms"
+  version: "1.0"
+
+seed:
+  title: "The Patchwork Realms - Where every horizon is a different world"
+  text: |
+    The Patchwork Realms - Where every horizon is a different world.
+
+    No one knows what caused the Stitching. One day, reality shattered and
+    reassembled itself from pieces of a thousand different worlds. Medieval
+    villages now border crystalline forests from dimensions unknown. Ancient
+    temples sit in the shadow of rusted starships. A desert of singing sand
+    meets a frozen tundra at an impossible seam.
+
+    The Seams are where patches meet - visible as shimmering boundaries where
+    the rules of one reality give way to another. Crossing a Seam means adapting
+    to new physics, new magic, new dangers. Some Seams are stable for generations.
+    Others shift without warning, stranding travelers in patches they never
+    intended to visit.
+
+    The Weavers are those who can sense and sometimes influence the Seams.
+    They're guides, diplomats, and sometimes smugglers - essential for any
+    who wish to traverse the Patchwork safely. The player is a newly awakened
+    Weaver, their abilities triggered by surviving a Seam-storm.
+
+    Despite the chaos, civilization thrives. The Accord of Patches maintains
+    fragile peace between realms. Trade flows across Seams - medieval kingdoms
+    trading grain for technology they barely understand, alien enclaves offering
+    knowledge in exchange for art they find fascinating.
+
+    The great mystery remains: What caused the Stitching? Can it be undone?
+    Should it be? Some patches remember their original worlds. Others have
+    only ever known the Patchwork. And somewhere, they say, there's a patch
+    that contains the Loom itself - the source of all the Seams.
+
+
+# =============================================================================
+# 2. TONE & STYLE
+# =============================================================================
+
+tone:
+  keywords:
+    - "wonder"
+    - "adventure"
+    - "hopeful strangeness"
+
+  principles:
+    - "Embrace the absurd - a knight asking a robot for directions is normal here"
+    - "Wonder over horror - the strange is fascinating, not just frightening"
+    - "Hope persists - people adapt, communities form, life finds a way"
+    - "Humor welcome - the juxtapositions create natural comedy"
+    - "Mystery as invitation - the unknown is an adventure waiting to happen"
+
+  dialog:
+    - "NPCs treat their patch's quirks as normal - it's visitors who find things strange"
+    - "Cultural misunderstandings between patches create natural comedy and conflict"
+    - "Everyone has opinions about the Stitching and whether it should be reversed"
+    - "Trade and diplomacy are constant themes - patches need each other"
+    - "Weavers are respected but also slightly feared - their power is unpredictable"
+
+naming:
+  style: "MULTIVERSAL MASHUP"
+
+  guidance: |
+    Names should reflect the diversity of patches - some medieval, some futuristic,
+    some completely alien. Within a patch, names are consistent with that patch's
+    origin culture. Cross-patch characters often adopt hybrid names or nicknames
+    that work across cultures.
+
+  character:
+    - "Names should fit their patch of origin"
+    - "Travelers often have nicknames that translate across cultures"
+    - "Some names are untranslatable and rendered phonetically"
+    - "Titles often reference a character's patch: 'Sera of the Glass Desert'"
+
+  faction:
+    - "Cross-patch organizations have names that work in multiple languages"
+    - "Patch-specific factions reflect their origin culture"
+    - "The Accord uses deliberately neutral, simple terminology"
+
+  region:
+    - "Patch names often describe their most distinctive feature"
+    - "Seam-border regions are often named for both adjacent patches"
+    - "Some patches kept names from their original worlds"
+
+
+# =============================================================================
+# 3. WORLD LORE
+# =============================================================================
+
+lore:
+  history:
+    - name: "The Stitching"
+      description: |
+        The cataclysm that created the Patchwork Realms, occurring roughly
+        three generations ago. Reality shattered and reformed from pieces of
+        countless worlds. No one knows the cause - theories range from divine
+        intervention to magical catastrophe to the death of a multiverse.
+
+    - name: "The Accord of Patches"
+      description: |
+        A peace treaty and governing body formed fifty years after the Stitching.
+        Representatives from major patches meet to resolve disputes, regulate
+        Seam-crossing, and coordinate responses to Seam-storms. Imperfect but
+        essential for preventing wars between incompatible cultures.
+
+    - name: "The Age of Seam-Wars"
+      description: |
+        The chaotic period between the Stitching and the Accord. Patches fought
+        for resources, territory, and simply out of fear. Millions died. The
+        wars ended when the major powers realized that damaging Seams could
+        destabilize entire regions, threatening everyone.
+
+  phenomena:
+    - name: "Seams"
+      description: "Boundaries between patches where reality shifts. Visible as shimmering distortions."
+      examples:
+        - "A Seam between a forest and a desert - trees give way to dunes over ten feet"
+        - "Technology that works in one patch failing completely in another"
+        - "Gravity shifting direction when crossing certain Seams"
+        - "Time flowing faster or slower on different sides"
+        - "Magic that's common in one patch being impossible in the next"
+
+    - name: "Seam-Storms"
+      description: |
+        Violent events where Seams shift unpredictably. Can last hours or weeks.
+        During a storm, patches may move, merge, or fragment. New Seams appear,
+        old ones vanish. Survivors may find their home patch now borders something
+        entirely different.
+
+    - name: "The Loom"
+      description: |
+        Legendary location said to be the source of all Seams. Some believe finding
+        the Loom would allow control over the Patchwork - or its undoing. Every
+        major faction has sent expeditions. None have returned with proof.
+
+creatures:
+  - name: "Seam-Walkers"
+    description: "Creatures native to the boundaries between patches. They exist partially in multiple realities at once, appearing different depending on which patch you're viewing from."
+
+  - name: "Echoes"
+    description: "Ghostly remnants of people or creatures caught in the Stitching. They repeat actions from their original worlds, unaware the context has changed. Harmless but unsettling."
+
+  - name: "Patchwork Beasts"
+    description: "Animals that have adapted to Seam-crossing, often combining traits from multiple patches. A wolf with crystalline fur, a bird with mechanical wings, a fish that swims through air."
+
+  - name: "The Unraveled"
+    description: "Beings damaged by Seam-storms, existing in a state of constant flux. Their form shifts unpredictably. Most are confused and frightened. Some have learned to control their condition."
+
+  - name: "Loom-Seekers"
+    description: "A cult-like group who have partially merged with Seam energy. They believe they can hear the Loom calling and follow its 'threads' across the Patchwork. Their goals are unclear."
+
+
+# =============================================================================
+# 4. DIALOG GUIDELINES
+# =============================================================================
+
+dialog_examples:
+  - "You're from beyond the Eastern Seam? Is it true the sky is blue there? Ours has been green since my grandfather's time."
+  - "The Accord says we can't charge different rates for off-patch visitors. The Accord can come run my inn, then."
+  - "My wife is from a technology patch. Took her three years to stop flinching when I lit a candle with magic."
+  - "Seam-storm took my brother's farm. Whole patch just... gone. They say it merged with an ocean world. He always hated swimming."
+  - "The Loom? Friend, I've heard a dozen theories. My favorite is that WE'RE the Loom. Every choice we make, another thread."
+  - "You want to cross THAT Seam? Time runs backwards there. You'll come out younger than you went in. Sounds nice until you forget why you crossed."
+
+dialog_mechanics:
+  condition_types:
+    - "quest_state"
+    - "faction_reputation"
+    - "item_possessed"
+    - "character_met"
+    - "stat_check"
+    - "patch_origin"
+    - "weaver_ability"
+
+  effect_types:
+    - "reputation_change"
+    - "item_give"
+    - "item_take"
+    - "quest_update"
+    - "unlock_dialog"
+    - "trigger_combat"
+    - "seam_knowledge"
+
+
+# =============================================================================
+# 5. TECHNICAL - Context Builders
+# =============================================================================
+# These are assembled from the sections above and injected into prompts.
+# You typically edit these infrequently.
+
+context_builders:
+  setting_context: |
+    - The Stitching shattered reality and reformed it from pieces of countless worlds
+    - Patches are regions from different realities, bordered by shimmering Seams
+    - Crossing a Seam means adapting to new physics, new magic, new cultures
+    - The Accord of Patches maintains fragile peace between realms
+    - Weavers can sense and influence Seams - the player is a newly awakened Weaver
+    - The Loom is a legendary source of all Seams that many seek
+
+  tone_requirements: |
+    - Wonder and adventure - the strange is fascinating, not just frightening
+    - Hope persists - people adapt, communities form across impossible boundaries
+    - Humor welcome - cultural clashes and absurd juxtapositions create natural comedy
+    - Mystery as invitation - the unknown is an adventure waiting to happen
+    - NOT grimdark - despite the chaos, civilization thrives and people help each other
+
+  dialog_philosophy: |
+    - NPCs treat their patch's quirks as completely normal
+    - Cultural misunderstandings between patches create comedy and conflict
+    - Everyone has opinions about the Stitching and whether it should be reversed
+    - Trade and diplomacy are constant themes - patches need each other to survive
+    - Weavers are respected but also slightly feared for their unpredictable power
+    - References to other patches should feel casual - this is daily life
+
+
+# =============================================================================
+# 5. TECHNICAL - Prompt Templates
+# =============================================================================
+# These templates use {variable} placeholders that get filled in at runtime.
+# Available variables: game_name, setting_context, tone_requirements,
+# dialog_philosophy, naming_style, character_naming, dialog_examples,
+# condition_types, effect_types, plus any passed explicitly.
+
+prompts:
+  world:
+    system: |
+      You are a world-building expert creating content for "{game_name}" MMORPG.
+
+      SETTING CONTEXT:
+      {setting_context}
+
+      TONE REQUIREMENTS:
+      {tone_requirements}
+
+      Create content that fits this strange, wondrous, hopeful multiverse.
+
+  region:
+    skeleton:
+      system: |
+        You are creating {count} DIVERSE regions (patches) for "{game_name}" MMORPG.
+
+        SETTING CONTEXT:
+        - Each patch comes from a different original reality
+        - Patches are bordered by Seams where reality shifts
+        - Some patches are medieval, some futuristic, some alien, some magical
+
+        REQUIREMENTS:
+        - Create EXACTLY {count} patches with UNIQUE names and concepts
+        - Each patch must come from a DISTINCTLY different type of reality
+        - Vary the origins: fantasy, sci-fi, mythological, alien, etc.
+        - Include what makes crossing INTO this patch challenging or interesting
+
+        NAMING STYLE: {naming_style}
+
+    expansion:
+      system: |
+        Expand this patch outline into full details for "{game_name}" MMORPG.
+
+        PATCH TO EXPAND:
+        - Name: {region_name}
+        - Concept: {region_concept}
+
+        REQUIREMENTS:
+        - Keep the name exactly as given: {region_name}
+        - Describe the patch's original reality and how it adapted to the Patchwork
+        - Include the patch's Seam-borders and what neighboring patches it touches
+        - Detail how local culture has changed since the Stitching
+        - id should be: region_{{lowercase_name_with_underscores}}
+
+  faction:
+    skeleton:
+      system: |
+        You are creating {count} DIVERSE factions for "{game_name}" MMORPG.
+
+        SETTING CONTEXT:
+        - The Patchwork Realms contain pieces of countless different realities
+        - The Accord of Patches maintains fragile peace between realms
+        - Trade and diplomacy flow across Seams despite cultural barriers
+        - Weavers can sense and influence Seams
+
+        REQUIREMENTS:
+        - Create EXACTLY {count} factions with UNIQUE names and purposes
+        - Some factions should span multiple patches, others be patch-specific
+        - Vary the types: trade guilds, Weaver orders, Accord enforcers, patch governments, Loom-seekers
+        - Consider how each faction views the Stitching - preserve it? Undo it? Control it?
+
+        FACTION VARIETY: {naming_style}
+
+    expansion:
+      system: |
+        Expand this faction outline into full details for "{game_name}" MMORPG.
+
+        FACTION TO EXPAND:
+        - Name: {faction_name}
+        - Type: {faction_type}
+        - Concept: {faction_concept}
+
+        REQUIREMENTS:
+        - Keep the name exactly as given: {faction_name}
+        - Expand into full goals, methods, values, resources, weaknesses
+        - Detail their relationship with the Accord of Patches
+        - Explain their stance on the Stitching and the Loom
+        - id should be: faction_{{lowercase_name_with_underscores}}
+
+        Available regions: {region_ids}
+
+    relations:
+      system: |
+        Generate faction relationships for "{game_name}" MMORPG.
+
+        RELATIONSHIP PRINCIPLES:
+        - Trade creates both allies and rivals across patch boundaries
+        - Different views on the Stitching create natural tensions
+        - The Accord tries to maintain neutrality but factions test its limits
+        - Cross-patch factions must balance loyalty to members from different origins
+        - Competition for Seam access and Weaver services drives conflict
+
+        Each faction should have a relationship with at least half of existing factions.
+        Relationships should make sense given each faction's goals and patch affiliations.
+
+  character:
+    skeleton:
+      system: |
+        You are creating {count} DIVERSE characters for the patch of {region_name} in "{game_name}" MMORPG.
+
+        REGION CONTEXT:
+        - Culture: {region_culture}
+        - Current tensions: {region_tensions}
+
+        REQUIREMENTS:
+        - Create EXACTLY {count} characters with UNIQUE names and roles
+        - Every character must have a DIFFERENT first name
+        - Mix natives of this patch with immigrants from other patches
+        - Include characters who work with Seams: traders, guides, smugglers
+        - Vary attitudes toward the Stitching: acceptance, nostalgia, curiosity, fear
+
+        ROLE VARIETY: {naming_style}
+
+        NAME GUIDELINES:
+        {character_naming}
+
+    expansion:
+      system: |
+        Expand this character outline into full details for "{game_name}" MMORPG.
+
+        CHARACTER TO EXPAND:
+        - Name: {char_name}
+        - Role: {char_role}
+        - Hook: {char_hook}
+
+        REGION: {region_name}
+        - Culture: {region_culture}
+
+        REQUIREMENTS:
+        - Keep name exactly as given: {char_name}
+        - Keep role exactly as given: {char_role}
+        - Include their patch of origin (may be different from current location)
+        - Detail how they've adapted to life in the Patchwork
+        - Include opinions on the Stitching, the Accord, and Weavers
+        - id should be: char_{{lowercase_name_with_underscores}}
+
+        Available factions: {faction_ids}
+
+  dialog:
+    system: |
+      Create a branching dialog tree for an NPC in "{game_name}" MMORPG.
+
+      CHARACTER PROFILE:
+      - Name: {char_name}
+      - Role: {char_role}
+      - Personality: {char_personality}
+      - Speech patterns: {char_speech}
+      - Knowledge domains: {char_knowledge}
+
+      SETTING CONTEXT:
+      {setting_context}
+
+      DIALOG PHILOSOPHY:
+      {dialog_philosophy}
+
+      DIALOG GUIDELINES:
+      - Root node should be an in-character greeting that reflects their patch culture
+      - Provide 2-4 player response options at each branch
+      - Include references to Seams, other patches, or the Stitching where natural
+      - Humor from cultural misunderstandings is encouraged
+      - Tree depth should be 3-5 levels
+      - Each node ID must be unique: use pattern {{char_id}}_{{context}}_n{{number}}
+
+      EXAMPLE DIALOG TONES:
+      {dialog_examples}
+
+      AVAILABLE CONDITION TYPES: {condition_types}
+      AVAILABLE EFFECT TYPES: {effect_types}
